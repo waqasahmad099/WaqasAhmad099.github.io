@@ -2,6 +2,8 @@
    لاہوری شادی دعوت نامہ — Lahori / Androon Shehar wedding invitation
    ========================================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&display=swap');
+
 :root {
   --maroon: #722F37;
   --maroon-deep: #4a1c22;
@@ -30,6 +32,13 @@ body {
   direction: rtl;
   overflow-x: hidden;
   line-height: 2.8;
+}
+
+/* Belt-and-suspenders: force the Nastaliq stack on every text-bearing
+   element so nothing can silently fall back to a system font. */
+body, p, div, span, h1, h2, h3, h4, h5, h6,
+input, select, textarea, button, a, li, label {
+  font-family: 'Noto Nastaliq Urdu', 'Kasheeda', 'Urdu Typesetting', serif !important;
 }
 
 img, svg { max-width: 100%; display: block; }
@@ -148,24 +157,24 @@ img, svg { max-width: 100%; display: block; }
 .cultural-note {
   display: flex;
   align-items: flex-start;
-  gap: 0.9rem;
-  max-width: 640px;
+  gap: 1.2rem;
+  max-width: 700px;
   margin: 0 auto 2rem;
-  padding: 1.2rem 1.6rem;
+  padding: 2.2rem 2.4rem;
   border: 2px dashed var(--gold);
-  border-radius: 12px;
+  border-radius: 14px;
   background: rgba(212,175,55,0.1);
   text-align: right;
 }
 .cultural-note p {
   margin: 0;
-  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
-  line-height: 2.8;
+  font-size: clamp(1.8rem, 3.4vw, 2.1rem);
+  line-height: 3;
 }
 .cultural-note__mark {
   flex: none;
   color: var(--gold);
-  font-size: 1.6rem;
+  font-size: 2rem;
   transform: scaleX(-1);
   margin-top: 0.3rem;
 }
@@ -574,14 +583,15 @@ img, svg { max-width: 100%; display: block; }
 }
 .countdown__num {
   display: block;
-  font-size: clamp(1.9rem, 5vw, 2.7rem);
+  font-size: clamp(2.6rem, 7vw, 4rem);
   color: var(--wine);
-  font-weight: 700;
+  font-weight: 900;
   line-height: 1.4;
+  text-shadow: 1px 1px 0 rgba(212,175,55,0.5);
 }
 .countdown__label {
   display: block;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   color: var(--teal);
   margin-top: 0.2rem;
 }
@@ -647,14 +657,15 @@ img, svg { max-width: 100%; display: block; }
 .rsvp-form input,
 .rsvp-form select,
 .rsvp-form textarea {
-  font-family: inherit;
-  font-size: 1.2rem;
-  padding: 0.7rem 1rem;
+  font-family: 'Noto Nastaliq Urdu', 'Kasheeda', 'Urdu Typesetting', serif;
+  font-size: 1.4rem;
+  padding: 15px;
   border: 1.5px solid var(--maroon);
   border-radius: 8px;
   background: #fffdf7;
   color: var(--ink);
   direction: rtl;
+  text-align: right;
 }
 .rsvp-form textarea { resize: vertical; }
 .rsvp-form .btn { align-self: center; margin-top: 0.4rem; }
