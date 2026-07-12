@@ -152,159 +152,181 @@ img, svg { max-width: 100%; display: block; }
 }
 
 /* ==========================================================================
-   Cultural notes — the hilarious Lahori asides
+   Illustrated frames — real artwork backgrounds with text overlaid in
+   the frame's empty "safe zone". Each variant locks the container to
+   the source image's exact aspect ratio (via aspect-ratio) so the
+   percentage insets on __text always land in the right spot.
    ========================================================================== */
-.cultural-note {
+.illustrated-frame {
+  position: relative;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.illustrated-frame__text {
+  position: absolute;
   display: flex;
-  align-items: flex-start;
-  gap: 1.2rem;
-  max-width: 700px;
-  margin: 0 auto 2rem;
-  padding: 2.2rem 2.4rem;
-  border: 2px dashed var(--gold);
-  border-radius: 14px;
-  background: rgba(212,175,55,0.1);
-  text-align: right;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
-.cultural-note p {
+
+/* Hero arch — full-bleed, jharoka + minaret + Badshahi skyline */
+.illustrated-frame--hero {
+  aspect-ratio: 1672 / 941;
+  background-image: url("../assets/hero-arch.webp");
+  margin-top: 0.5rem;
+}
+.illustrated-frame__text--hero {
+  top: 24%;
+  bottom: 40%;
+  left: 25%;
+  right: 25%;
+}
+.hero-arch__welcome {
   margin: 0;
-  font-size: clamp(1.8rem, 3.4vw, 2.1rem);
-  line-height: 3;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 4.2vw, 2.6rem);
+  line-height: 1.5;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
 }
-.cultural-note__mark {
-  flex: none;
-  color: var(--gold);
-  font-size: 2rem;
-  transform: scaleX(-1);
-  margin-top: 0.3rem;
+.hero-arch__welcome-sub {
+  margin: 0.2rem 0 0;
+  color: var(--wine);
+  font-weight: 700;
+  font-size: clamp(1rem, 3vw, 1.9rem);
+  line-height: 1.5;
 }
-.cultural-note--ribbon {
-  max-width: 720px;
+
+/* دعوت نامہ card — cream floral plaque */
+.illustrated-frame--invite {
+  aspect-ratio: 1916 / 821;
+  background-image: url("../assets/invite-frame.webp");
+  max-width: 920px;
+  margin: 1.6rem auto 2.2rem;
+}
+.illustrated-frame__text--invite {
+  top: 18%;
+  bottom: 18%;
+  left: 22%;
+  right: 22%;
+}
+.illustrated-frame--invite .invite-text {
+  margin: 0;
+  color: var(--wine);
+}
+
+/* Time-warning card — teal lantern + clock plaque */
+.illustrated-frame--warning {
+  aspect-ratio: 1774 / 887;
+  background-image: url("../assets/warning-frame.webp");
+  max-width: 760px;
   margin: 2.2rem auto;
-  background: linear-gradient(100deg, var(--mustard), var(--gold) 60%, var(--mustard));
-  border: none;
-  color: var(--maroon-deep);
-  box-shadow: 0 10px 26px rgba(0,0,0,0.35);
-  transform: rotate(-0.6deg);
 }
-.cultural-note--ribbon .cultural-note__mark { color: var(--maroon-deep); }
-.cultural-note--clause {
-  transform: rotate(0.5deg);
+.illustrated-frame__text--warning {
+  top: 30%;
+  bottom: 12%;
+  left: 15%;
+  right: 15%;
+}
+.illustrated-frame__text--warning p {
+  margin: 0;
+  color: var(--parchment);
+  font-size: clamp(1rem, 2.6vw, 1.4rem);
+  line-height: 1.9;
+}
+.warning-emphasis {
+  display: inline-block;
+  margin-top: 0.4rem;
+  color: var(--mustard);
+  font-weight: 700;
+}
+
+/* No-complaints card — phulkari yellow plaque */
+.illustrated-frame--complaint {
+  aspect-ratio: 1774 / 887;
+  background-image: url("../assets/complaint-frame.webp");
+  max-width: 760px;
+  margin: 0 auto 2rem;
+}
+.illustrated-frame__text--complaint {
+  top: 24%;
+  bottom: 24%;
+  left: 22%;
+  right: 22%;
+}
+.illustrated-frame__text--complaint p {
+  margin: 0;
+  color: var(--maroon-deep);
+  font-weight: 700;
+  font-size: clamp(0.95rem, 2.4vw, 1.3rem);
+  line-height: 1.9;
+}
+
+/* Events section banner — full-bleed lantern skyline strip */
+.illustrated-frame--events {
+  aspect-ratio: 2896 / 543;
+  background-image: url("../assets/events-banner.webp");
+}
+.illustrated-frame__text--events {
+  top: 20%;
+  bottom: 24%;
+  left: 39%;
+  right: 39%;
+}
+.illustrated-frame__text--events .section-title { margin: 0; line-height: 1.3; }
+
+/* Footer banner — full-bleed skyline + tonga strip */
+.illustrated-frame--footer {
+  aspect-ratio: 2508 / 627;
+  background-image: url("../assets/footer-banner.webp");
+  margin-top: 1.6rem;
+}
+.illustrated-frame__text--footer {
+  top: 16%;
+  bottom: 38%;
+  left: 36%;
+  right: 36%;
+}
+.footer-banner__title {
+  margin: 0;
+  color: var(--gold-light);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 4vw, 2.1rem);
+  line-height: 1.4;
+}
+.footer-banner__subtitle {
+  margin: 0.2rem 0 0;
+  color: var(--parchment);
+  font-size: clamp(0.7rem, 2vw, 1rem);
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .illustrated-frame__text--hero { left: 18%; right: 18%; }
+  .illustrated-frame__text--invite { left: 15%; right: 15%; }
+  .illustrated-frame__text--events { left: 29%; right: 29%; top: 13%; bottom: 15%; }
+  .illustrated-frame__text--events .section-title { font-size: clamp(1rem, 4.4vw, 1.6rem); }
+  .illustrated-frame__text--footer { left: 26%; right: 26%; }
 }
 
 /* ==========================================================================
    Hero
    ========================================================================== */
 .hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 5vw, 3rem);
+  padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(2rem, 5vw, 3.5rem);
   text-align: center;
 }
-.hero__inner { max-width: 760px; margin: 0 auto; }
+.hero__below { max-width: 760px; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 3rem); }
 
 .bismillah {
   font-size: clamp(1.4rem, 3.2vw, 1.9rem);
   color: var(--mustard);
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.8rem;
 }
-
-.eyebrow {
-  font-size: clamp(1.4rem, 3.2vw, 2rem);
-  color: var(--gold);
-  margin: 0 0 1.4rem;
-  letter-spacing: 0.02em;
-  line-height: 2.4;
-}
-
-/* ==========================================================================
-   Deorhi arch — bold, layered palatial-entryway silhouette
-   ========================================================================== */
-.deorhi-frame {
-  position: relative;
-  margin: 2.4rem auto 2rem;
-  max-width: 600px;
-  padding-top: 1.6rem;
-}
-
-.deorhi-frame__finial {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 20px;
-  height: 30px;
-  z-index: 3;
-  background: linear-gradient(180deg, var(--gold-light), var(--gold) 60%, var(--mustard));
-  clip-path: polygon(50% 0%, 100% 38%, 76% 100%, 24% 100%, 0% 38%);
-  box-shadow: 0 0 16px rgba(212,175,55,0.7);
-}
-.deorhi-frame__finial::after {
-  content: "";
-  position: absolute;
-  bottom: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 3px;
-  height: 16px;
-  background: linear-gradient(180deg, var(--gold), var(--mustard));
-}
-
-.deorhi-frame__arch {
-  position: relative;
-  border-radius: 50% 50% 10px 10px / 32% 32% 10px 10px;
-  padding: 7px;
-  background: linear-gradient(155deg, var(--gold-light) 0%, var(--gold) 40%, var(--mustard) 70%, var(--gold) 100%);
-  box-shadow:
-    0 0 0 2px rgba(0,0,0,0.3),
-    0 22px 48px rgba(0,0,0,0.5),
-    0 0 70px rgba(212,175,55,0.3);
-}
-
-.deorhi-frame__inner {
-  position: relative;
-  overflow: hidden;
-  border-radius: 50% 50% 6px 6px / 30% 30% 6px 6px;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(244,216,120,0.3), transparent 60%),
-    linear-gradient(185deg, var(--wine) 0%, var(--maroon) 55%, var(--maroon-deep) 100%);
-  padding: clamp(2.8rem, 7vw, 4.6rem) clamp(1.6rem, 4vw, 2.8rem) clamp(2.2rem, 5vw, 3.2rem);
-}
-.deorhi-frame__inner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.55;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='1' opacity='0.7'%3E%3Cpath d='M23 2 L44 23 L23 44 L2 23 Z'/%3E%3Ccircle cx='23' cy='23' r='7'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 46px 46px;
-}
-.deorhi-frame__inner::after {
-  content: "";
-  position: absolute;
-  inset: 14px 14px auto 14px;
-  height: 46%;
-  border: 1.5px solid rgba(244,216,120,0.65);
-  border-bottom: none;
-  border-radius: 50% 50% 0 0 / 34% 34% 0 0;
-  pointer-events: none;
-}
-
-.deorhi-frame__content { position: relative; z-index: 1; }
-
-.deorhi-frame__bracket {
-  position: absolute;
-  bottom: -3px;
-  width: 38px;
-  height: 52px;
-  z-index: 2;
-  background: linear-gradient(180deg, var(--gold-light), var(--gold) 60%, var(--mustard));
-  box-shadow: 0 8px 16px rgba(0,0,0,0.35);
-}
-.deorhi-frame__bracket--l { left: -20px; clip-path: polygon(100% 0, 100% 100%, 0 100%); border-radius: 6px 0 0 0; }
-.deorhi-frame__bracket--r { right: -20px; clip-path: polygon(0 0, 100% 100%, 0 100%); border-radius: 0 6px 0 0; }
 
 .kicker {
   color: var(--mustard);
@@ -370,60 +392,6 @@ img, svg { max-width: 100%; display: block; }
 @keyframes bob {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(8px); }
-}
-
-/* ==========================================================================
-   Minarets (fixed decorative side columns)
-   ========================================================================== */
-.page-minaret {
-  position: fixed;
-  bottom: 0;
-  z-index: 5;
-  pointer-events: none;
-  opacity: 0.5;
-  display: none;
-}
-.page-minaret--right { right: clamp(0px, 1vw, 20px); }
-.page-minaret--left { left: clamp(0px, 1vw, 20px); }
-
-.minaret {
-  width: 34px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.minaret__finial {
-  width: 2px;
-  height: 22px;
-  background: var(--gold);
-}
-.minaret__finial::before {
-  content: "";
-  display: block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--gold);
-  margin: 0 auto -2px;
-  transform: translateX(-3px);
-}
-.minaret__dome {
-  width: 34px;
-  height: 22px;
-  background: linear-gradient(180deg, var(--gold), var(--mustard));
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-}
-.minaret__shaft {
-  width: 26px;
-  height: 160px;
-  background:
-    repeating-linear-gradient(180deg, transparent 0 22px, rgba(0,0,0,0.18) 22px 24px),
-    linear-gradient(180deg, var(--mustard), var(--maroon));
-  border-radius: 3px 3px 0 0;
-}
-
-@media (min-width: 1200px) {
-  .page-minaret { display: block; }
 }
 
 /* ==========================================================================
@@ -682,7 +650,8 @@ img, svg { max-width: 100%; display: block; }
    ========================================================================== */
 .site-footer {
   text-align: center;
-  padding: clamp(2.5rem, 6vw, 4rem) 1.5rem;
+  padding: clamp(2.5rem, 6vw, 4rem) 0 0;
+  background: var(--maroon-deep);
 }
 .footer__dua {
   font-size: clamp(1.4rem, 3.2vw, 1.9rem);
@@ -690,11 +659,7 @@ img, svg { max-width: 100%; display: block; }
   color: var(--mustard);
   max-width: 40ch;
   margin: 0 auto 0.8rem;
-}
-.footer__signature {
-  font-size: 1.2rem;
-  color: var(--parchment);
-  opacity: 0.8;
+  padding: 0 1.5rem;
 }
 
 /* ==========================================================================
@@ -722,5 +687,4 @@ img, svg { max-width: 100%; display: block; }
 @media (max-width: 480px) {
   .couple-names { line-height: 2.3; }
   .rsvp-form__row { flex-direction: column; }
-  .cultural-note { flex-direction: column; align-items: center; text-align: center; }
 }
