@@ -1,24 +1,44 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="ur-PK" dir="rtl">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>جی آیاں نوں — شادی دی دعوت</title>
-<meta name="description" content="لاہور دی روایتی ثقافت وچ رچی اک شادی دی دعوت" />
+<title>جی آیاں نوں — حبیبہ و وقاص دی شادی دی دعوت</title>
+<meta name="description" content="لاہور دی روایتی ثقافت وچ رچی حبیبہ اسلم تے وقاص احمد دی شادی دی دعوت" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/notonastaliqurdu/v23/LhW4MUPbN-oZdNFcBy1-DJYsEoTq5pu3SvoMC9Y.woff2" crossorigin />
+<link rel="preload" as="image" href="assets/hero-arch.webp" fetchpriority="high" />
 <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-<!-- Truck-art top border strip -->
+<a class="skip-link" href="#main">مرکزی مواد تے جاؤ</a>
+
 <div class="truck-strip" aria-hidden="true"></div>
 
-<main>
+<header class="site-header">
+  <nav class="nav" aria-label="بنیادی نیویگیشن">
+    <a class="nav__brand" href="#hero">حبیبہ <span aria-hidden="true">و</span> وقاص</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+      <span class="nav__toggle-bar" aria-hidden="true"></span>
+      <span class="nav__toggle-bar" aria-hidden="true"></span>
+      <span class="nav__toggle-bar" aria-hidden="true"></span>
+      <span class="sr-only">مینیو کھولو</span>
+    </button>
+    <ul class="nav__menu" id="nav-menu">
+      <li><a href="#dawat">دعوت</a></li>
+      <li><a href="#taqreebat">تقریبات</a></li>
+      <li><a href="#maqam">مقام</a></li>
+      <li><a href="#rabta">رابطہ</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
 
   <!-- ===================== HERO ===================== -->
-  <section class="hero">
+  <section class="hero" id="hero">
     <p class="bismillah">بسم اللہ الرحمٰن الرحیم</p>
 
     <div class="illustrated-frame illustrated-frame--hero">
@@ -28,29 +48,17 @@
       </div>
     </div>
 
-    <div class="hero__below">
+    <div class="hero__below reveal">
       <p class="kicker">دو گھرانیاں دی سانجھی خوشی</p>
       <h1 class="couple-names">
         <span class="name">حبیبہ اسلم</span>
         <span class="amp" aria-hidden="true">﴾و﴿</span>
         <span class="name">وقاص احمد</span>
       </h1>
-      <p class="hero__tagline">دو دلاں دے اک ہون دا سفر، تہاڈی موجودگی نال ہور وی رونق فرا جائے گا</p>
+      <p class="hero__tagline">ساڈے کاکے تے کڑی دا ویاہ اے، تے تواڈا آؤنا سر متھے تے!</p>
       <p class="hero__date">۲۳ ستمبر ۲۰۲۶، بروز بدھ</p>
-
-      <a href="#dawat" class="scroll-cue">
-        <span>تفصیلات لئی تھلے ویکھو</span>
-        <span class="scroll-cue__arrow" aria-hidden="true">↓</span>
-      </a>
     </div>
   </section>
-
-  <!-- jharoka divider -->
-  <div class="jharoka-divider" aria-hidden="true">
-    <div class="jharoka"><div class="jharoka__chhajja"></div><div class="jharoka__body"><div class="jharoka__window"></div></div><div class="jharoka__bracket jharoka__bracket--l"></div><div class="jharoka__bracket jharoka__bracket--r"></div></div>
-    <div class="jharoka"><div class="jharoka__chhajja"></div><div class="jharoka__body"><div class="jharoka__window"></div></div><div class="jharoka__bracket jharoka__bracket--l"></div><div class="jharoka__bracket jharoka__bracket--r"></div></div>
-    <div class="jharoka"><div class="jharoka__chhajja"></div><div class="jharoka__body"><div class="jharoka__window"></div></div><div class="jharoka__bracket jharoka__bracket--l"></div><div class="jharoka__bracket jharoka__bracket--r"></div></div>
-  </div>
 
   <div class="truck-strip truck-strip--mid" aria-hidden="true"></div>
 
@@ -59,7 +67,7 @@
     <div class="panel__inner reveal">
       <h2 class="section-title"><span class="gilded">دعوت نامہ</span></h2>
 
-      <div class="illustrated-frame illustrated-frame--invite">
+      <div class="illustrated-frame illustrated-frame--invite" data-bg="assets/invite-frame.webp">
         <div class="illustrated-frame__text illustrated-frame__text--invite">
           <p class="invite-text">
             ساڈے کاکے تے کڑی دا ویاہ اے، تے تواڈا آؤنا سر متھے تے! خاندانی رولے رپّے چھڈ کے بس ہسدے کھڈدے پہنچ جاؤ۔
@@ -81,14 +89,14 @@
   </section>
 
   <!-- ===================== HILARIOUS TIME WARNING ===================== -->
-  <div class="illustrated-frame illustrated-frame--warning">
+  <div class="illustrated-frame illustrated-frame--warning" data-bg="assets/warning-frame.webp">
     <div class="illustrated-frame__text illustrated-frame__text--warning">
       <p>ٹائم دی پابندی لازمی اے، پر سانوں پتہ اے تسیں فیر وی لیٹ ای آؤنا اے۔<br /><span class="warning-emphasis">روٹی کھلھن توں پہلاں پہنچ جانا!</span></p>
     </div>
   </div>
 
   <!-- ===================== EVENTS TIMELINE ===================== -->
-  <div class="illustrated-frame illustrated-frame--events">
+  <div class="illustrated-frame illustrated-frame--events" data-bg="assets/events-banner.webp">
     <div class="illustrated-frame__text illustrated-frame__text--events">
       <h2 class="section-title section-title--light"><span class="gilded gilded--light">تقریبات دا شیڈول</span></h2>
     </div>
@@ -97,25 +105,25 @@
     <div class="panel__inner reveal">
       <div class="events">
         <article class="event-card">
-          <div class="event-card__arch"><span>۱</span></div>
+          <div class="event-card__icon" aria-hidden="true">✦</div>
           <h3 class="event-card__title">مہندی</h3>
-          <p class="event-card__meta">تاریخ: ۲۱ ستمبر ۲۰۲۶</p>
-          <p class="event-card__meta">وقت: شام ۷ بجے</p>
-          <p class="event-card__meta">مقام: رہائش گاہ دلہن</p>
+          <p class="event-card__meta">۲۱ ستمبر ۲۰۲۶ — بروز پیر</p>
+          <p class="event-card__meta">شام ۷ بجے</p>
+          <p class="event-card__meta event-card__venue">رہائش گاہ دلہن</p>
         </article>
         <article class="event-card">
-          <div class="event-card__arch"><span>۲</span></div>
+          <div class="event-card__icon" aria-hidden="true">✦</div>
           <h3 class="event-card__title">بارات و نکاح</h3>
-          <p class="event-card__meta">تاریخ: ۲۳ ستمبر ۲۰۲۶</p>
-          <p class="event-card__meta">وقت: رات ۸ بجے</p>
-          <p class="event-card__meta">مقام: شادی ہال، لاہور</p>
+          <p class="event-card__meta">۲۳ ستمبر ۲۰۲۶ — بروز بدھ</p>
+          <p class="event-card__meta">رات ۸ بجے</p>
+          <p class="event-card__meta event-card__venue">شادی ہال، لاہور</p>
         </article>
         <article class="event-card">
-          <div class="event-card__arch"><span>۳</span></div>
+          <div class="event-card__icon" aria-hidden="true">✦</div>
           <h3 class="event-card__title">ولیمہ</h3>
-          <p class="event-card__meta">تاریخ: ۲۴ ستمبر ۲۰۲۶</p>
-          <p class="event-card__meta">وقت: رات ۸ بجے</p>
-          <p class="event-card__meta">مقام: شادی ہال، لاہور</p>
+          <p class="event-card__meta">۲۴ ستمبر ۲۰۲۶ — بروز جمعرات</p>
+          <p class="event-card__meta">رات ۸ بجے</p>
+          <p class="event-card__meta event-card__venue">شادی ہال، لاہور</p>
         </article>
       </div>
     </div>
@@ -129,12 +137,13 @@
       <h2 class="section-title"><span class="gilded">شادی وچ باقی رہ گئے</span></h2>
       <div class="ornament-divider ornament-divider--small" aria-hidden="true"><span class="ornament-line"></span><span class="ornament-motif">❁</span><span class="ornament-line"></span></div>
 
-      <div class="countdown" id="countdown" data-wedding-date="2026-09-23T20:00:00">
+      <div class="countdown" id="countdown" data-wedding-date="2026-09-23T20:00:00" role="timer">
         <div class="countdown__unit"><span class="countdown__num" id="cd-days">--</span><span class="countdown__label">دن</span></div>
         <div class="countdown__unit"><span class="countdown__num" id="cd-hours">--</span><span class="countdown__label">گھنٹے</span></div>
         <div class="countdown__unit"><span class="countdown__num" id="cd-minutes">--</span><span class="countdown__label">منٹ</span></div>
         <div class="countdown__unit"><span class="countdown__num" id="cd-seconds">--</span><span class="countdown__label">سیکنڈ</span></div>
       </div>
+      <p class="sr-only" id="cd-announce" aria-live="polite"></p>
     </div>
   </section>
 
@@ -147,55 +156,38 @@
       <div class="venue-box">
         <p class="venue-box__name">[شادی ہال دا ناں]</p>
         <p class="venue-box__address">[مکمل پتہ، لاہور]</p>
-        <a href="#" class="btn btn--gold">نقشہ ویکھو</a>
+        <p class="venue-box__time">بارات و نکاح — رات ۸ بجے</p>
+        <a href="#" class="btn btn--gold" target="_blank" rel="noopener noreferrer">
+          <svg class="btn__icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2C7.86 2 4.5 5.36 4.5 9.5c0 5.25 6.5 11.5 7 12 .5-.5 7-6.75 7-12C18.5 5.36 15.14 2 12 2zm0 10a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          <span>نقشے تے ویکھو</span>
+        </a>
       </div>
     </div>
   </section>
 
   <div class="truck-strip truck-strip--mid" aria-hidden="true"></div>
 
-  <!-- ===================== RSVP ===================== -->
-  <section id="rabta" class="panel panel--parchment">
+  <!-- ===================== HUMOROUS FOOD CLAUSE ===================== -->
+  <div class="illustrated-frame illustrated-frame--complaint" data-bg="assets/complaint-frame.webp">
+    <div class="illustrated-frame__text illustrated-frame__text--complaint">
+      <p>پھپھڑاں تے چاچیاں اگے عرض اے، بوٹیاں چھوٹی ہون تے رولا نئیں پاؤنا۔</p>
+    </div>
+  </div>
+
+  <!-- ===================== CLOSING ===================== -->
+  <section id="rabta" class="panel panel--parchment closing">
     <div class="panel__inner reveal">
-      <h2 class="section-title"><span class="gilded">حاضری دی تصدیق</span></h2>
-      <div class="ornament-divider ornament-divider--small" aria-hidden="true"><span class="ornament-line"></span><span class="ornament-motif">❁</span><span class="ornament-line"></span></div>
-      <p class="rsvp-note">مہربانی کر کے ۱۵ ستمبر ۲۰۲۶ توں پہلاں اپنی حاضری دی تصدیق کرو۔</p>
-
-      <div class="illustrated-frame illustrated-frame--complaint">
-        <div class="illustrated-frame__text illustrated-frame__text--complaint">
-          <p>پھپھڑاں تے چاچیاں اگے عرض اے، بوٹیاں چھوٹی ہون تے رولا نئیں پاؤنا۔</p>
-        </div>
-      </div>
-
-      <form class="rsvp-form" action="#" method="post">
-        <div class="rsvp-form__row">
-          <input type="text" name="name" placeholder="آپ جی دا ناں" required />
-          <input type="tel" name="phone" placeholder="فون نمبر" />
-        </div>
-        <div class="rsvp-form__row">
-          <input type="number" name="guests" min="1" placeholder="مہمانواں دی تعداد" />
-          <select name="event">
-            <option value="">تقریب چُنو</option>
-            <option value="mehndi">مہندی</option>
-            <option value="barat">بارات و نکاح</option>
-            <option value="walima">ولیمہ</option>
-          </select>
-        </div>
-        <textarea name="message" rows="4" placeholder="پیغام / دعا"></textarea>
-        <button type="submit" class="btn btn--maroon">تصدیق بھیجو</button>
-      </form>
-
-      <div class="contact-line">
-        <p>رابطہ: <span dir="ltr">[فون نمبر]</span> &nbsp;|&nbsp; واٹس ایپ: <span dir="ltr">[واٹس ایپ نمبر]</span></p>
-      </div>
+      <p class="footer__dua">اللہ پاک ایس جوڑے نوں خوشیاں، برکتاں تے لمبی عمر نال نوازے۔ آمین</p>
+      <p class="closing__message">
+        تواڈا آؤنا ساڈے لئی سب توں وڈی خوشی اے۔<br />
+        آؤ تے محفل نوں چار چاند لاؤ۔
+      </p>
     </div>
   </section>
 
   <!-- ===================== FOOTER ===================== -->
   <footer class="site-footer">
-    <p class="footer__dua">اللہ پاک ایس جوڑے نوں خوشیاں، برکتاں تے لمبی عمر نال نوازے۔ آمین</p>
-
-    <div class="illustrated-frame illustrated-frame--footer">
+    <div class="illustrated-frame illustrated-frame--footer" data-bg="assets/footer-banner.webp">
       <div class="illustrated-frame__text illustrated-frame__text--footer">
         <p class="footer-banner__title">شکریہ</p>
         <p class="footer-banner__subtitle">آؤ تے محفل نوں چار چاند لاؤ</p>

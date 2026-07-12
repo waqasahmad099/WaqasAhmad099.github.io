@@ -1,6 +1,51 @@
 (function () {
   "use strict";
 
+  // ---- Mobile nav toggle ----
+  var navToggle = document.querySelector(".nav__toggle");
+  var navMenu = document.getElementById("nav-menu");
+  if (navToggle && navMenu) {
+    var closeMenu = function () {
+      navToggle.setAttribute("aria-expanded", "false");
+      navMenu.classList.remove("is-open");
+    };
+    navToggle.addEventListener("click", function () {
+      var open = navToggle.getAttribute("aria-expanded") === "true";
+      navToggle.setAttribute("aria-expanded", String(!open));
+      navMenu.classList.toggle("is-open", !open);
+    });
+    navMenu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeMenu();
+    });
+  }
+
+  // ---- Lazy-load decorative illustrated frames below the fold ----
+  var lazyFrames = document.querySelectorAll(".illustrated-frame[data-bg]");
+  if ("IntersectionObserver" in window && lazyFrames.length) {
+    var bgObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var el = entry.target;
+            el.style.backgroundImage = 'url("' + el.dataset.bg + '")';
+            bgObserver.unobserve(el);
+          }
+        });
+      },
+      { rootMargin: "300px 0px" }
+    );
+    lazyFrames.forEach(function (el) {
+      bgObserver.observe(el);
+    });
+  } else {
+    lazyFrames.forEach(function (el) {
+      el.style.backgroundImage = 'url("' + el.dataset.bg + '")';
+    });
+  }
+
   // ---- Countdown ----
   var countdownEl = document.getElementById("countdown");
   if (countdownEl) {
@@ -9,6 +54,8 @@
     var hoursEl = document.getElementById("cd-hours");
     var minutesEl = document.getElementById("cd-minutes");
     var secondsEl = document.getElementById("cd-seconds");
+    var announceEl = document.getElementById("cd-announce");
+    var lastAnnouncedMinute = null;
 
     var toUrduDigits = function (num) {
       var urdu = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
@@ -25,6 +72,10 @@
         [daysEl, hoursEl, minutesEl, secondsEl].forEach(function (el) {
           if (el) el.textContent = toUrduDigits(0);
         });
+        if (announceEl && lastAnnouncedMinute !== "done") {
+          announceEl.textContent = "شادی دا دن آ گیا اے";
+          lastAnnouncedMinute = "done";
+        }
         return;
       }
 
@@ -37,6 +88,16 @@
       if (hoursEl) hoursEl.textContent = toUrduDigits(hours);
       if (minutesEl) minutesEl.textContent = toUrduDigits(minutes);
       if (secondsEl) secondsEl.textContent = toUrduDigits(seconds);
+
+      // Throttle screen-reader announcements to once per minute change,
+      // instead of every second, to avoid overwhelming assistive tech.
+      var minuteKey = days + ":" + hours + ":" + minutes;
+      if (announceEl && minuteKey !== lastAnnouncedMinute) {
+        announceEl.textContent =
+          toUrduDigits(days) + " دن، " + toUrduDigits(hours) + " گھنٹے، " +
+          toUrduDigits(minutes) + " منٹ باقی نیں";
+        lastAnnouncedMinute = minuteKey;
+      }
     };
 
     tick();
