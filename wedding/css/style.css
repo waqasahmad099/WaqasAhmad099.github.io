@@ -411,7 +411,12 @@ img, svg { max-width: 100%; display: block; }
   left: 39%;
   right: 39%;
 }
-.illustrated-frame__text--events .section-title { margin: 0; line-height: 1.3; }
+.illustrated-frame__text--events .section-title {
+  margin: 0;
+  line-height: 1.3;
+  font-size: clamp(1.3rem, 3.45vw, 4.1rem);
+  white-space: nowrap;
+}
 
 /* Footer banner — full-bleed skyline + tonga strip */
 .illustrated-frame--footer {
@@ -441,7 +446,7 @@ img, svg { max-width: 100%; display: block; }
   .illustrated-frame__text--hero { left: 16%; right: 16%; top: 20%; bottom: 36%; }
   .illustrated-frame__text--invite { left: 14%; right: 14%; }
   .illustrated-frame__text--events { left: 29%; right: 29%; top: 13%; bottom: 15%; }
-  .illustrated-frame__text--events .section-title { font-size: clamp(1rem, 4.4vw, 1.6rem); }
+  .illustrated-frame__text--events .section-title { font-size: clamp(1rem, 4.4vw, 1.6rem); white-space: normal; }
   .illustrated-frame__text--footer { left: 25%; right: 25%; }
 }
 
