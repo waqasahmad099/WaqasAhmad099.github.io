@@ -11,7 +11,7 @@
     var secondsEl = document.getElementById("cd-seconds");
 
     var toUrduDigits = function (num) {
-      var urdu = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+      var urdu = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
       return String(num).replace(/[0-9]/g, function (d) {
         return urdu[d];
       });
